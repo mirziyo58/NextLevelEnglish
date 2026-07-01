@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Level English - IELTS & CEFR Ecosystem</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo" onclick="navigateTo('landing')">
+            <h2>NextLevel<span>English</span></h2>
+        </div>
+        <div class="hamburger" id="hamburger-menu"><i class="fas fa-bars"></i></div>
+        <nav class="nav-links" id="nav-links-container">
+            <a href="javascript:void(0)" onclick="navigateTo('landing')">Asosiy</a>
+            <a href="javascript:void(0)" onclick="navigateTo('dashboard')">Ekspert Dashboard</a>
+        </nav>
+        <div class="nav-controls" id="nav-controls-container">
+            <button id="theme-toggle" class="control-btn"><i class="fas fa-moon"></i></button>
+            <select id="lang-switch" class="lang-select">
+                <option value="uz">UZ</option>
+                <option value="en">EN</option>
+            </select>
+            <div id="guest-controls">
+                <button class="btn btn-primary" id="open-login">Kirish</button>
+            </div>
+            <div id="user-top-stats" class="user-top-stats form-hide" onclick="navigateTo('dashboard')">
+                <span class="stat-badge"><i class="fas fa-star text-yellow"></i> <span id="user-xp">120</span> XP</span>
+                <div class="user-avatar-mini"><i class="fas fa-user-circle"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. LANDING PAGE -->
+    <div id="page-landing" class="app-page active">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>IELTS & CEFR Imtihonlarining Mukammal Simulyatori</h1>
+                <p>O'zbekistondagi milliy CEFR (Multi-level) va Xalqaro IELTS tizimi modullarini xuddi haqiqiy kompyuter imtihonidek topshiring.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-large btn-primary" onclick="startDiagnostic()">Diagnostik Test</button>
+                    <button class="btn btn-large" style="margin-left:10px;" onclick="forceLoginAndGo()">Imtihon Markaziga O'tish</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 2. DIAGNOSTIC TEST PAGE -->
+    <div id="page-diagnostic" class="app-page">
+        <section class="diagnostic-section">
+            <div class="test-container">
+                <h2>CEFR / IELTS Diagnostika</h2>
+                <div class="progress-bar-container"><div id="test-progress" class="progress-bar"></div></div>
+                <div id="quiz-box"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 3. USER DASHBOARD -->
+    <div id="page-dashboard" class="app-page">
+        <div class="dashboard-layout">
+            <aside class="sidebar">
+                <div class="sidebar-user">
+                    <div class="user-avatar-large"><i class="fas fa-user-circle"></i></div>
+                    <h3 id="dash-user-name">Mirziyo Kamolov</h3>
+                    <span class="user-level-tag">CEFR Yo'nalishi</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <a href="javascript:void(0)" class="active" id="lnk-cefr" onclick="switchExamType('cefr')"><i class="fas fa-certificate"></i> CEFR (Multi-Level)</a>
+                    <a href="javascript:void(0)" id="lnk-ielts" onclick="switchExamType('ielts')"><i class="fas fa-graduation-cap"></i> IELTS Rejimi</a>
+                    <a href="javascript:void(0)" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Chiqish</a>
+                </nav>
+            </aside>
+
+            <main class="dashboard-main">
+                <div class="welcome-banner">
+                    <h2 id="dashboard-title">CEFR (Multi-Level) Imtihon Simulyatori</h2>
+                    <p>Milliy sertifikat topshirish uchun quyidagi 4 ta asosiy bo'limdan birini tanlab mashq qiling.</p>
+                </div>
+
+                <!-- DYNAMIC GRID TRACKER -->
+                <div class="ielts-modules-grid" id="modules-grid-container">
+                    <!-- JavaScript dynamic tarzda CEFR yoki IELTS kartalarini yuklaydi -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 4. INTERACTIVE READING EXAM PAGE -->
+    <div id="page-reading-exam" class="app-page">
+        <div class="exam-header">
+            <h3 id="reading-exam-title">CEFR Reading Part 1</h3>
+            <button class="btn btn-danger" onclick="navigateTo('dashboard')">Chiqish</button>
+        </div>
+        <div class="split-screen-container">
+            <div class="split-left-passage">
+                <h2>The History of Traditional Education</h2>
+                <p>For centuries, structured classroom education has been the bedrock of human knowledge transference. Scholars gathered in academic institutions to debate philosophy, mathematics, and natural sciences. The interaction between professor and student created community cohesion and structured discipline.</p>
+                <p>In modern times, standardized testing like CEFR and IELTS helps classify language mastery across global bounds, providing benchmarks for academic and professional recruitment globally.</p>
+            </div>
+            <div class="split-right-questions">
+                <h3>Multiple Choice & Matching Questions</h3>
+                <div class="quiz-item-block">
+                    <p>1. What was the historical primary goal of structured classroom education?</p>
+                    <select id="read-q1">
+                        <option value="">Tanlang...</option>
+                        <option value="A">A) Transference of human knowledge</option>
+                        <option value="B">B) Introducing automated business fields</option>
+                        <option value="C">C) Replacing global testing parameters</option>
+                    </select>
+                </div>
+                <div class="quiz-item-block">
+                    <p>2. Modern standardized language frameworks measure mastery globally.</p>
+                    <select id="read-q2">
+                        <option value="">Tanlang...</option>
+                        <option value="TRUE">TRUE</option>
+                        <option value="FALSE">FALSE</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary text-full" onclick="checkReadingAnswers()">Javoblarni Tekshirish</button>
+                <div id="reading-result" class="result-box-mini form-hide"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. INTERACTIVE LISTENING EXAM PAGE -->
+    <div id="page-listening-exam" class="app-page">
+        <div class="exam-container-centered">
+            <h2 id="listening-exam-title">CEFR Listening Comprehension</h2>
+            <div class="audio-player-box">
+                <button class="btn btn-primary" id="play-btn" onclick="toggleAudioSimulation()"><i class="fas fa-play"></i> Audioni tinglash</button>
+                <span id="audio-status" style="margin-left: 10px; color: var(--text-secondary);">Audio yuklanmoqda...</span>
+            </div>
+            <div class="listening-questions">
+                <h3>Javoblarni aniq kiriting</h3>
+                <div class="input-group">
+                    <label>1. According to the dialogue, the main speaker travels by <input type="text" id="listen-q1" placeholder="Masalan: train, bus...">.</label>
+                </div>
+                <div class="input-group">
+                    <label>2. The speaker mentions that the tickets are too <input type="text" id="listen-q2" placeholder="Sifat kiriting...">.</label>
+                </div>
+                <button class="btn btn-primary text-full" style="margin-top: 15px;" onclick="checkListeningAnswers()">Tekshirish</button>
+                <div id="listening-result" class="result-box-mini form-hide"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. INTERACTIVE WRITING EXAM PAGE -->
+    <div id="page-writing-exam" class="app-page">
+        <div class="exam-container-centered">
+            <h2 id="writing-exam-title">CEFR Writing Task 1: Formal Letter</h2>
+            <div class="writing-prompt" id="writing-prompt-text">
+                <strong>Vazifa:</strong> You recently had a problem with a public transport service in your town. Write a letter to the manager of the transit company. Explain what happened and suggest improvements.
+            </div>
+            <div class="timer-box"><i class="fas fa-clock"></i> Qolgan vaqt: <span id="writing-timer">20:00</span></div>
+            <textarea id="writing-text-area" rows="12" placeholder="Xat yoki essey matnini shu yerga yozing..." oninput="updateWritingWordCount()"></textarea>
+            <div class="word-counter-div">So'zlar: <span id="writing-word-val">0</span></div>
+            <button class="btn btn-primary text-full" onclick="submitWritingExam()">Topshirish</button>
+            <div id="writing-result" class="result-box-mini form-hide"></div>
+        </div>
+    </div>
+
+    <!-- 7. INTERACTIVE SPEAKING EXAM PAGE -->
+    <div id="page-speaking-exam" class="app-page">
+        <div class="exam-container-centered">
+            <h2 id="speaking-exam-title">CEFR Speaking Production</h2>
+            <div class="speaking-interviewer-box">
+                <div class="interviewer-avatar"><i class="fas fa-user-tie"></i> Virtual Examiner</div>
+                <div id="speaking-question-text" class="speech-bubble">Savol yuklanmoqda...</div>
+            </div>
+            <div class="speaking-controls">
+                <button class="btn btn-danger btn-large text-full" id="speak-record-btn" onclick="handleSpeakingRecording()"><i class="fas fa-microphone"></i> <span id="speak-record-text">Mikrofonni yoqish</span></button>
+            </div>
+            <div id="speaking-result" class="result-box-mini form-hide"></div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-box">
+            <div class="modal-close" id="close-modal">&times;</div>
+            <h3>Tizimga Kirish</h3>
+            <form id="login-form" onsubmit="handleAuthSubmit(event)">
+                <div class="input-group">
+                    <label>Foydalanuvchi ismi</label>
+                    <input type="text" id="auth-name" required value="Mirziyo Kamolov">
+                </div>
+                <button type="submit" class="btn btn-primary text-full">Kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <footer id="global-footer" class="main-footer">
+        <p>&copy; 2026 Next Level English Ecosystem. CEFR & IELTS Full Implementation.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
